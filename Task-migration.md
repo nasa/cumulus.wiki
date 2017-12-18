@@ -35,4 +35,4 @@ This page will be used for organizing the migration of Cumulus tasks to use the 
 | trigger-mrf-gen | | | | |
 | trigger-process-pdrs | | | | |
 | validate-archives | | | | |
-| validate-pdr | Marc | Yes | ?? | |
+| validate-pdr | Marc | Yes | 105 | |
