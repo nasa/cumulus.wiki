@@ -19,15 +19,15 @@ This page will be used for organizing the migration of Cumulus tasks to use the 
 | generate-pdr-file-list | | | | |
 | generate-pdrd | | | | |
 | hello-world-task | | | | |
-| parse-pdr | Seth | ??? | ??? | |
-| pdr-status-check | Seth | ??? | | |
-| post-to-cmr | Seth | ??? | | |
-| queue-granules | Seth | ??? | ??? | |
-| queue-pdrs | Seth | ??? | ??? | |
+| parse-pdr | Seth | yes | | yes |
+| pdr-status-check | Seth | yes | | yes |
+| post-to-cmr | Seth | yes | | yes |
+| queue-granules | Seth | yes | | yes |
+| queue-pdrs | Seth | yes | | yes |
 | run-gdal | | | | |
 | sf-sns-broadcast | | | | |
 | sf-starter | | | | |
-| sync-granule | Seth | ??? | ??? | |
+| sync-granule | Seth | yes | | yes |
 | sync-http-urls | | | | |
 | sync-wms | | | | |
 | tee | | | | |
