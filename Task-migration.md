@@ -25,8 +25,8 @@ This page will be used for organizing the migration of Cumulus tasks to use the 
 | queue-granules | Seth | yes | | yes |
 | queue-pdrs | Seth | yes | | yes |
 | run-gdal | | | | |
-| sf-sns-broadcast | | | | |
-| sf-starter | | | | |
+| sf-sns-broadcast | seth | | | moved to daac-ops-api |
+| sf-starter | seth | | | moved to daac-ops-api |
 | sync-granule | Seth | yes | | yes |
 | sync-http-urls | | | | |
 | sync-wms | | | | |
