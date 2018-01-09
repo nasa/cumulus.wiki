@@ -3,7 +3,7 @@ This page will be used for organizing the migration of Cumulus tasks to use the 
 | Task | Assigned to | Has tests | PR number | Merged |
 | --- | --- | --- | --- | --- |
 | amsr2-l1-discover | | | | |
-| archive-granules | | | | |
+| archive-granules | seth | | | removed completely |
 | delete-ingest-tracking-data | | | | |
 | delete-pdr-ftp | | | | |
 | delete-pdr-s3 | Marc | Yes | 101 | |
