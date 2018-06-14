@@ -4,7 +4,7 @@ If you are upgrading to 1.7, it means you have granules, pdrs and executions dat
 
 Cumulus 1.7 creates a lambda function for the migration. The lambda function is named `<your-cloudformation-stack-name>-executeMigrations`
 
-You have to invoke this lambda function at the end of your deployment to copy your records from ElasticSearch to DynamoDB. This is possible in two ways:
+You have to invoke this lambda function at the end of your deployment to copy your records from ElasticSearch to DynamoDB. This is possible in three ways:
 
 1. **Use cumulus-api command line utility:**
 ```
