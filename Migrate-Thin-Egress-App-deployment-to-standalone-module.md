@@ -3,7 +3,7 @@ These instructions outline how to modify your state to preserve your existing `t
 1. Find the URL for your `<prefix>-thin-egress-app-EgressGateway` API gateway. Confirm that you can access it in the browser and that it is functional.
 2. Edit `cumulus-tf/terraform.tf` to comment out your backend settings
 3. Re-run `terraform init` and answer "yes" when asked to copy backend configuration
-    - This moves you from working with remote state to working with local state. So if your local state gets corrupted, you can easily switch back to your remote state by un-commenting those backend settings and running `terraform init -reconfigure`. **But you would want to make sure to answer "no" if asked to copy backend configuration from local to remote*.
+    - This moves you from working with remote state to working with local state. So if your local state gets corrupted, you can easily switch back to your remote state by un-commenting those backend settings and running `terraform init -reconfigure`. **But you would want to make sure to answer "no" if asked to copy backend configuration from local to remote.**
 4. Run `terraform plan`. You should see output like (edited for readability):
 
     ```
