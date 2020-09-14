@@ -19,7 +19,7 @@ In your `cumulus-tf` directory:
 
 1. Edit `terraform.tf` to un-comment your backend settings
 2. Re-run `terraform init` and answer "yes"/"no":
-   - Answer "yes" if your changes to local state all applied as expected and your remote state to receive them
+   - Answer "yes" if your changes to local state all applied as expected and you want to sync them to your remote state
    - Answer "no" if something when wrong when editing your local state and you want to revert back to your remote state before any changes were made
 
 ## Migration instructions
