@@ -1,10 +1,32 @@
 These instructions outline how to modify your state to preserve your existing `thin-egress-app` (TEA) API gateway when upgrading Cumulus to version x.x.x and moving deployment of TEA to a standalone module.
 
-1. Find the URL for your `<prefix>-thin-egress-app-EgressGateway` API gateway. Confirm that you can access it in the browser and that it is functional.
-2. Edit `cumulus-tf/terraform.tf` to comment out your backend settings
-3. Re-run `terraform init` and answer "yes" when asked to copy backend configuration
-    - This moves you from working with remote state to working with local state. So if your local state gets corrupted, you can easily switch back to your remote state by un-commenting those backend settings and running `terraform init`. **But you would want to make sure to answer "no" if asked to copy backend configuration from local to remote.**
-4. Run `terraform plan`. You should see output like (edited for readability):
+## Notes about state management
+
+These instructions will involve manipulating your Terraform state via `terraform state mv` commands. These operations are **extremely dangerous**, since a mistake in editing your Terraform state can leave your stack in a corrupted state where deployment may be impossible or may result in unanticipated resource deletion. 
+
+To mitigate the risk of having to edit your state, we **recommend temporarily switching your deployment to read from local state**. Switching to local state means that changes to Terraform state are only tracked locally, not on your remote state stored in S3. Thus, if you make a mistake, you can abandon the state changes by switching your deployment to read from its remote state.
+
+### Switch from remote to local state
+
+In your `cumulus-tf` directory:
+
+1. Edit `terraform.tf` to comment out your backend settings
+2. Re-run `terraform init` and answer "yes" when asked to copy backend configuration
+
+### Switch from local to remote state
+
+In your `cumulus-tf` directory:
+
+1. Edit `terraform.tf` to un-comment your backend settings
+2. Re-run `terraform init` and answer "yes"/"no":
+   - Answer "yes" if your changes to local state all applied as expected and your remote state to receive them
+   - Answer "no" if something when wrong when editing your local state and you want to revert back to your remote state before any changes were made
+
+## Migration instructions
+
+1. Ensure that you are working with [local state](#switch-from-remote-to-local-state)
+2. Find the URL for your `<prefix>-thin-egress-app-EgressGateway` API gateway. Confirm that you can access it in the browser and that it is functional.
+3. Run `terraform plan`. You should see output like (edited for readability):
 
     ```
     # module.thin_egress_app.aws_cloudformation_stack.thin_egress_app will be created
@@ -45,7 +67,7 @@ These instructions outline how to modify your state to preserve your existing `t
     # module.cumulus.module.distribution.module.thin_egress_app.aws_security_group.egress_lambda[0] will be destroyed
       - resource "aws_security_group" "egress_lambda" {
     ```
-5. Run the state modification commands. They must be run in exactly this order:
+4. Run the state modification commands. They must be run in exactly this order:
 
    ```shell
     # Move security group
@@ -70,7 +92,7 @@ These instructions outline how to modify your state to preserve your existing `t
     terraform state mv module.cumulus.module.distribution.module.thin_egress_app.aws_cloudformation_stack.thin_egress_app module.thin_egress_app.aws_cloudformation_stack.thin_egress_app
    ```
 
-6. Run `terraform plan` again. You may still see a few additions/modifications pending like below, but you should not see any deletion of Thin Egress App resources pending:
+5. Run `terraform plan` again. You may still see a few additions/modifications pending like below, but you should not see any deletion of Thin Egress App resources pending:
 
     ```
     # module.thin_egress_app.aws_cloudformation_stack.thin_egress_app will be updated in-place
@@ -86,12 +108,11 @@ These instructions outline how to modify your state to preserve your existing `t
       ~ resource "aws_s3_bucket_object" "lambda_source" {
     ```
 
-If you still see deletion of `module.cumulus.module.distribution.module.thin_egress_app.aws_cloudformation_stack.thin_egress_app` pending, then something went wrong and you need to restore your previous remote state and start over from step 1. Otherwise, proceed to step 7.
+If you still see deletion of `module.cumulus.module.distribution.module.thin_egress_app.aws_cloudformation_stack.thin_egress_app` pending, then something went wrong and you need to restore your [previous remote state](#switch-from-local-to-remote-state) and start over from step 1. Otherwise, proceed to step 7.
 
-To restore your previous remote state, un-comment your backend settings in `cumulus-tf/terraform.tf`. Then run `terraform init` **and answer "no" when asked to copy local state to the remote state**. 
-    
-7. Once you have confirmed that everything looks as expected, run `terraform apply`.  
-8. Visit the same API gateway from step 1 and confirm that it still works.
-9. Re-enable your remote state by un-commenting your backend settings in `cumulus-tf/terraform.tf`. Then run `terraform init` **and answer "yes" when asked to copy local state to the remote state**.
+   
+6. Once you have confirmed that everything looks as expected, run `terraform apply`.  
+7. Visit the same API gateway from step 1 and confirm that it still works.
+8. [Re-enable your remote state and copy the local state to your remote to sync the changes](#switch-from-local-to-remote-state)
 
 Your TEA deployment has now been migrated to a standalone module, which gives you the ability to upgrade the deployed version of TEA independently of Cumulus releases.
