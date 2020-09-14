@@ -88,7 +88,7 @@ These instructions outline how to modify your state to preserve your existing `t
 
 If you still see deletion of `module.cumulus.module.distribution.module.thin_egress_app.aws_cloudformation_stack.thin_egress_app` pending, then something went wrong and you need to restore your previous remote state and start over from step 1. Otherwise, proceed to step 7.
 
-To restore your previous remote state, by un-commenting your backend settings in `cumulus-tf/terraform.tf`. Then run `terraform init` **and answer "no" when asked to copy local state to the remote state**. 
+To restore your previous remote state, un-comment your backend settings in `cumulus-tf/terraform.tf`. Then run `terraform init` **and answer "no" when asked to copy local state to the remote state**. 
     
 7. Once you have confirmed that everything looks as expected, run `terraform apply`.  
 8. Visit the same API gateway from step 1 and confirm that it still works.
